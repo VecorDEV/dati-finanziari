@@ -131,11 +131,14 @@ def call_groq(api_key):
     log(f"Fallback Groq: {GROQ_MODEL} (Focus: {current_focus})")
     now = datetime.now(timezone.utc)
     earliest = now - timedelta(hours=6)
+    other_topics = "\n".join(f"- {topic}" for topic in focus_categories if topic != current_focus)
     search_prompt = (
-        f"Cerca sul web una notizia finanziaria rilevante su {current_focus}. "
-        f"La fonte deve riportare una pubblicazione tra {earliest.isoformat(timespec='minutes')} "
-        f"e {now.isoformat(timespec='minutes')}. Verifica la data sulla pagina originale. "
-        "Riporta l'URL HTTPS della fonte, la data di pubblicazione e i fatti verificati, cifre incluse. "
+        f"Cerca sul web una notizia finanziaria rilevante, dando priorità a {current_focus}. "
+        "Se in quel settore non trovi una fonte recente, cerca negli altri e scegli una sola notizia:\n"
+        f"{other_topics}\n"
+        f"Finestra di pubblicazione (UTC): da {earliest:%Y-%m-%d %H:%M} a {now:%Y-%m-%d %H:%M}. "
+        "Verifica l'orario di pubblicazione sulla fonte originale, interpretando il suo fuso orario. "
+        "Riporta esplicitamente l'URL HTTPS per esteso, la data di pubblicazione e i fatti verificati, cifre incluse. "
         "Se nessuna fonte soddisfa i requisiti, rispondi solo NESSUNA_NOTIZIA."
     )
     with Groq(api_key=api_key, timeout=90, max_retries=0) as client:
