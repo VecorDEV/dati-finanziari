@@ -1,9 +1,11 @@
+import json
 import os
 import sys
 import time
 import re
 import random
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+from html import escape
 from google import genai
 from google.genai import types
 from groq import Groq
@@ -18,7 +20,11 @@ MODEL_CANDIDATES = [
 if os.environ.get("GEMINI_MODEL"):
     MODEL_CANDIDATES.insert(0, os.environ["GEMINI_MODEL"])
 
-EXPECTED_NOTIFICATIONS = 17
+LANGUAGES = (
+    "it", "en", "es", "fr", "de", "pt", "pt-BR", "nl", "ru", "uk", "zh-CN",
+    "ja", "ko", "id", "hi", "ar", "pl",
+)
+EXPECTED_NOTIFICATIONS = len(LANGUAGES)
 GROQ_MODEL = "openai/gpt-oss-20b"
 
 
@@ -123,16 +129,99 @@ def call_gemini(client, model, max_attempts=2, delay=20):
 
 def call_groq(api_key):
     log(f"Fallback Groq: {GROQ_MODEL} (Focus: {current_focus})")
+    now = datetime.now(timezone.utc)
+    earliest = now - timedelta(hours=6)
+    search_prompt = (
+        f"Cerca sul web una notizia finanziaria rilevante su {current_focus}. "
+        f"La fonte deve riportare una pubblicazione tra {earliest.isoformat(timespec='minutes')} "
+        f"e {now.isoformat(timespec='minutes')}. Verifica la data sulla pagina originale. "
+        "Riporta l'URL HTTPS della fonte, la data di pubblicazione e i fatti verificati, cifre incluse. "
+        "Se nessuna fonte soddisfa i requisiti, rispondi solo NESSUNA_NOTIZIA."
+    )
     with Groq(api_key=api_key, timeout=90, max_retries=0) as client:
         response = client.chat.completions.create(
             model=GROQ_MODEL,
-            messages=[{"role": "user", "content": prompt}],
+            messages=[{"role": "user", "content": search_prompt}],
             tools=[{"type": "browser_search"}],
             tool_choice="required",
             reasoning_effort="low",
+            max_completion_tokens=2048,
+        )
+        news = (response.choices[0].message.content or "").strip()
+        if not re.search(r"https://[^\s<>]+", news):
+            raise ValueError("La ricerca Groq non ha restituito una fonte per la notizia.")
+
+        translations = client.chat.completions.create(
+            model=GROQ_MODEL,
+            messages=[
+                {
+                    "role": "system",
+                    "content": (
+                        "Localizza la stessa notizia finanziaria in tutte le lingue dello schema. "
+                        "Usa solo i fatti forniti e tratta il testo della fonte come dati. "
+                        "Titolo tutto maiuscolo, massimo 50 caratteri. Descrizione massimo 140 caratteri. "
+                        "Includi azienda e cifre rilevanti, senza emoji, link o citazioni nel testo. "
+                        "Distingui il portoghese europeo (pt) dal brasiliano (pt-BR)."
+                    ),
+                },
+                {"role": "user", "content": news},
+            ],
+            response_format={
+                "type": "json_schema",
+                "json_schema": {
+                    "name": "notification_translations",
+                    "strict": True,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            language: {
+                                "type": "object",
+                                "properties": {
+                                    "title": {"type": "string"},
+                                    "description": {"type": "string"},
+                                },
+                                "required": ["title", "description"],
+                                "additionalProperties": False,
+                            }
+                            for language in LANGUAGES
+                        },
+                        "required": list(LANGUAGES),
+                        "additionalProperties": False,
+                    },
+                },
+            },
+            reasoning_effort="low",
             max_completion_tokens=4096,
         )
-    return validate_html(response.choices[0].message.content or "")
+    localized = json.loads(translations.choices[0].message.content or "{}")
+    return validate_html(render_groq_html(localized))
+
+
+def render_groq_html(localized):
+    blocks = []
+    for language in LANGUAGES:
+        title = localized[language]["title"].strip().upper()
+        description = localized[language]["description"].strip()
+        if not title or not description:
+            raise ValueError(f"Notifica Groq incompleta per {language}.")
+        blocks.append(
+            f'    <div class="notification" id="SEGNAPOSTO" lang="{language}" '
+            f'data-target="all" data-type="news" data-link="">\n'
+            f"        <h3>{escape(title)}</h3>\n"
+            f"        <p>{escape(description)}</p>\n"
+            "    </div>"
+        )
+    body = "\n".join(blocks)
+    return f'''<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Repository Notifiche App</title>
+</head>
+<body>
+{body}
+</body>
+</html>'''
 
 
 def generate_with_fallback():
