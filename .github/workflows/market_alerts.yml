@@ -33,11 +33,12 @@ jobs:
       - name: Installa dipendenze
         run: |
           python -m pip install --upgrade pip
-          pip install --upgrade google-genai
+          pip install --upgrade google-genai groq
 
-      - name: Esegui lo script Gemini
+      - name: Genera la notifica con Gemini o Groq
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: python -u scripts/generate_notification.py
 
       - name: Committa e pusha le modifiche
