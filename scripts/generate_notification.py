@@ -26,6 +26,7 @@ LANGUAGES = (
 )
 EXPECTED_NOTIFICATIONS = len(LANGUAGES)
 GROQ_MODEL = "openai/gpt-oss-20b"
+GROQ_SEARCH_MODEL = "openai/gpt-oss-120b"
 
 
 def log(msg):
@@ -128,7 +129,7 @@ def call_gemini(client, model, max_attempts=2, delay=20):
 
 
 def call_groq(api_key):
-    log(f"Fallback Groq: {GROQ_MODEL} (Focus: {current_focus})")
+    log(f"Fallback Groq: ricerca con {GROQ_SEARCH_MODEL}, traduzioni con {GROQ_MODEL} (Focus: {current_focus})")
     now = datetime.now(timezone.utc)
     earliest = now - timedelta(hours=6)
     other_topics = "\n".join(f"- {topic}" for topic in focus_categories if topic != current_focus)
@@ -138,21 +139,24 @@ def call_groq(api_key):
         f"{other_topics}\n"
         f"Finestra di pubblicazione (UTC): da {earliest:%Y-%m-%d %H:%M} a {now:%Y-%m-%d %H:%M}. "
         "Verifica l'orario di pubblicazione sulla fonte originale, interpretando il suo fuso orario. "
-        "Riporta esplicitamente l'URL HTTPS per esteso, la data di pubblicazione e i fatti verificati, cifre incluse. "
+        "Dai l'URL HTTPS o la citazione del browser, la data di pubblicazione e i fatti verificati, cifre incluse. "
         "Se nessuna fonte soddisfa i requisiti, rispondi solo NESSUNA_NOTIZIA."
     )
     with Groq(api_key=api_key, timeout=90, max_retries=0) as client:
         response = client.chat.completions.create(
-            model=GROQ_MODEL,
+            model=GROQ_SEARCH_MODEL,
             messages=[{"role": "user", "content": search_prompt}],
             tools=[{"type": "browser_search"}],
             tool_choice="required",
-            reasoning_effort="low",
-            max_completion_tokens=2048,
+            reasoning_effort="medium",
+            max_completion_tokens=3072,
         )
         news = (response.choices[0].message.content or "").strip()
-        if not re.search(r"https://[^\s<>]+", news):
-            raise ValueError("La ricerca Groq non ha restituito una fonte per la notizia.")
+        if news == "NESSUNA_NOTIZIA":
+            raise ValueError("Groq non ha trovato una notizia verificabile nelle ultime 6 ore.")
+        if not re.search(r"https://[^\s<>]+|〖\d+†L\d+(?:-L\d+)?〗", news):
+            reason = response.choices[0].finish_reason
+            raise ValueError(f"La ricerca Groq non ha restituito URL o citazioni (finish_reason: {reason}).")
 
         translations = client.chat.completions.create(
             model=GROQ_MODEL,
