@@ -6,18 +6,12 @@ import random
 from datetime import datetime
 from google import genai
 from google.genai import types
+from groq import Groq
 
-# 1. Client: il tool google_search richiede l'API v1beta
-client = genai.Client(
-    api_key=os.environ["GEMINI_API_KEY"],
-    http_options=types.HttpOptions(api_version="v1beta"),
-)
-
-# Modelli in ordine di preferenza (il primo è quello con quota confermata nel tuo progetto).
+# Modelli Gemini in ordine di preferenza.
 # Puoi forzarne uno con la variabile d'ambiente GEMINI_MODEL.
 MODEL_CANDIDATES = [
     "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
     "gemini-3.5-flash",
     "gemini-3.1-flash-lite",
 ]
@@ -25,6 +19,7 @@ if os.environ.get("GEMINI_MODEL"):
     MODEL_CANDIDATES.insert(0, os.environ["GEMINI_MODEL"])
 
 EXPECTED_NOTIFICATIONS = 17
+GROQ_MODEL = "openai/gpt-oss-20b"
 
 
 def log(msg):
@@ -92,7 +87,7 @@ class SkipModel(Exception):
     """Questo modello non è utilizzabile ora: passa al successivo."""
 
 
-def call_model(model, max_attempts=2, delay=20):
+def call_gemini(client, model, max_attempts=2, delay=20):
     for attempt in range(1, max_attempts + 1):
         try:
             log(f"Modello {model} - tentativo {attempt}/{max_attempts} (Focus: {current_focus})")
@@ -106,7 +101,7 @@ def call_model(model, max_attempts=2, delay=20):
             text = (response.text or "").strip() if response else ""
             if not text:
                 raise ValueError("EMPTY")
-            return text
+            return validate_html(text)
         except Exception as e:
             err = str(e).upper()
             log(f"Errore con {model}: {e}")
@@ -126,15 +121,41 @@ def call_model(model, max_attempts=2, delay=20):
             raise SkipModel(str(e))
 
 
+def call_groq(api_key):
+    log(f"Fallback Groq: {GROQ_MODEL} (Focus: {current_focus})")
+    with Groq(api_key=api_key, timeout=90, max_retries=0) as client:
+        response = client.chat.completions.create(
+            model=GROQ_MODEL,
+            messages=[{"role": "user", "content": prompt}],
+            tools=[{"type": "browser_search"}],
+            tool_choice="required",
+            reasoning_effort="low",
+            max_completion_tokens=4096,
+        )
+    return validate_html(response.choices[0].message.content or "")
+
+
 def generate_with_fallback():
     last_error = None
-    for model in MODEL_CANDIDATES:
-        try:
-            return call_model(model)
-        except SkipModel as e:
-            last_error = e
-            log(f"Modello {model} saltato, provo il successivo.")
-    raise RuntimeError(f"Tutti i modelli hanno fallito. Ultimo errore: {last_error}")
+    gemini_key = os.environ.get("GEMINI_API_KEY")
+    if gemini_key:
+        with genai.Client(
+            api_key=gemini_key,
+            http_options=types.HttpOptions(api_version="v1beta"),
+        ) as client:
+            for model in MODEL_CANDIDATES:
+                try:
+                    return call_gemini(client, model)
+                except SkipModel as e:
+                    last_error = e
+                    log(f"Modello {model} saltato, provo il successivo.")
+
+    groq_key = os.environ.get("GROQ_API_KEY")
+    if groq_key:
+        return call_groq(groq_key)
+    if last_error is None:
+        raise RuntimeError("Configura GEMINI_API_KEY o GROQ_API_KEY.")
+    raise RuntimeError(f"Tutti i modelli Gemini hanno fallito e GROQ_API_KEY non è configurata. Ultimo errore: {last_error}")
 
 
 def clean_html(raw):
@@ -147,9 +168,8 @@ def clean_html(raw):
     return content.strip()
 
 
-def main():
-    html_content = clean_html(generate_with_fallback())
-
+def validate_html(raw):
+    html_content = clean_html(raw)
     # Validazione: non committare mai un file incompleto
     count = html_content.count('class="notification"')
     if "<html" not in html_content or count != EXPECTED_NOTIFICATIONS:
@@ -157,6 +177,11 @@ def main():
             f"HTML non valido: trovate {count} notifiche su {EXPECTED_NOTIFICATIONS}.\n"
             f"Anteprima output:\n{html_content[:500]}"
         )
+    return html_content
+
+
+def main():
+    html_content = generate_with_fallback()
 
     # Sostituzione ID univoco
     html_content = re.sub(r'id="[^"]+"', f'id="{unique_id}"', html_content)
