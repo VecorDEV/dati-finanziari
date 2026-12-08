@@ -36,6 +36,8 @@ Scrivi la stessa notizia in ognuna delle 17 lingue richieste, con stile giornali
 - Usa russo (ru) e ucraino (uk) distinti, cinese semplificato (zh-CN), giapponese (ja), coreano (ko), hindi in devanagari (hi) e arabo in scrittura araba (ar). Adatta il lessico al portoghese europeo (pt) e brasiliano (pt-BR).
 - Mantieni nomi, unità, direzione, data o riferimento temporale, condizioni e attribuzioni presenti nella fonte. Scrivi i numeri sempre in cifre (2, non "due"), senza aggiungere numeri che la fonte non contiene.
 - Usa solo i fatti della fonte. Non aggiungere cause, località o dettagli impliciti. Usa il lessico finanziario locale, senza calchi innaturali.
+- Scrivi come un giornalista finanziario madrelingua: frasi scorrevoli, niente ripetizioni della stessa parola o radice (es. "impulsa el impulso") e niente costruzioni goffe tradotte parola per parola.
+- Non citare la testata nei testi (niente "Fonte:", "Source:", "secondo ..."): il nome della testata ti serve solo come contesto.
 - Titolo in maiuscolo dove la lingua lo prevede, massimo 50 caratteri. Descrizione massimo 140 caratteri. Niente emoji, URL o commenti nei testi.
 
 Lingue richieste: italiano (it), inglese (en), spagnolo (es), francese (fr), tedesco (de), portoghese europeo (pt), portoghese brasiliano (pt-BR), olandese (nl), russo (ru), ucraino (uk), cinese semplificato (zh-CN), giapponese (ja), coreano (ko), indonesiano (id), hindi (hi), arabo (ar), polacco (pl).
@@ -286,7 +288,19 @@ def check_writing_system(text, language, is_description):
         raise InvalidNotification(f"{field} nella scrittura sbagliata")
 
 
-def check_variant(language, item, source_numbers):
+def strip_publisher(text, publisher):
+    """Toglie un "Fonte: <testata>" finale, se il modello l'ha aggiunto comunque."""
+    if not publisher:
+        return text
+    position = text.casefold().rfind(publisher.casefold())
+    if position < 0 or len(text.rstrip(" .。)）")) > position + len(publisher):
+        return text
+    sentence_end = max(text.rfind(mark, 0, position) for mark in ".。!！?？")
+    stripped = text[:sentence_end + 1].strip() if sentence_end >= 0 else ""
+    return stripped or text
+
+
+def check_variant(language, item, source_numbers, publisher=""):
     """Titolo e descrizione puliti, o InvalidNotification con il motivo."""
     if not isinstance(item, dict):
         raise InvalidNotification("blocco mancante")
@@ -295,7 +309,7 @@ def check_variant(language, item, source_numbers):
     if not isinstance(title, str) or not isinstance(description, str):
         raise InvalidNotification("titolo o descrizione mancante")
     title = " ".join(title.split()).upper()
-    description = " ".join(description.split())
+    description = strip_publisher(" ".join(description.split()), publisher)
     if not title or not description:
         raise InvalidNotification("titolo o descrizione vuoti")
     if len(title) > TITLE_MAX or len(description) > DESCRIPTION_MAX:
@@ -352,7 +366,7 @@ def localize(headline, publisher):
                 if language in accepted:
                     continue
                 try:
-                    accepted[language] = check_variant(language, data.get(language), source_numbers)
+                    accepted[language] = check_variant(language, data.get(language), source_numbers, publisher)
                 except InvalidNotification as e:
                     failures[language] = str(e)
             if not failures:
