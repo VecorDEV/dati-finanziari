@@ -42,7 +42,9 @@ jobs:
         run: python -u scripts/generate_notification.py
 
       - name: Committa e pusha le modifiche
+        shell: bash
         run: |
+          export LC_ALL=C
           git config --global user.name "GitHub Actions Bot"
           git config --global user.email "actions@github.com"
           git config --global core.pager cat
@@ -56,9 +58,24 @@ jobs:
 
           git commit -m "🔔 Market Alert: Aggiornamento automatico notifica [skip ci]"
 
-          if ! git push origin main; then
-            echo "⚠️ Conflitto di push, sincronizzo con il server..."
-            git rebase --abort || true
-            git pull origin main --rebase --no-edit
-            git push origin main
-          fi
+          max_attempts=8
+          for ((attempt=1; attempt<=max_attempts; attempt++)); do
+            if push_output=$(git push --porcelain origin HEAD:refs/heads/main 2>&1); then
+              printf '%s\n' "$push_output"
+              exit 0
+            fi
+            printf '%s\n' "$push_output" >&2
+
+            if [[ "$push_output" != *$'\t[rejected] (fetch first)'* && \
+                  "$push_output" != *$'\t[rejected] (non-fast-forward)'* ]]; then
+              exit 1
+            fi
+            if (( attempt == max_attempts )); then
+              echo "main ha continuato ad avanzare dopo $max_attempts tentativi." >&2
+              exit 1
+            fi
+
+            echo "main è avanzato durante il run ($attempt/$max_attempts). Sincronizzo e riprovo."
+            sleep "$((1 + RANDOM % 3))"
+            git pull --rebase origin main
+          done
