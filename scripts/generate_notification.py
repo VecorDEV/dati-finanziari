@@ -221,7 +221,9 @@ def select_archive_news(raw, previous_link, now):
 
 def call_groq(api_key):
     previous_html = NOTIFICATION_PATH.read_text(encoding="utf-8") if NOTIFICATION_PATH.exists() else ""
-    last_link = re.search(r'data-link="([^"]+)"', previous_html)
+    # La fonte della notizia precedente sta in data-source (data-link resta
+    # vuoto, vedi main): serve solo a non riproporre la stessa notizia.
+    last_link = re.search(r'data-source="([^"]+)"', previous_html)
     previous_link = unescape(last_link[1]) if last_link else ""
     news = select_archive_news(
         NEWS_ARCHIVE.read_text(encoding="utf-8"), previous_link, datetime.now(timezone.utc)
@@ -314,7 +316,7 @@ def render_groq_html(localized, source_link, headline):
             raise InvalidNotification(f"Cifre diverse dalla fonte per {language}.")
         blocks.append(
             f'    <div class="notification" id="SEGNAPOSTO" lang="{language}" '
-            f'data-target="all" data-type="news" data-link="{escape(source_link)}">\n'
+            f'data-target="all" data-type="news" data-link="" data-source="{escape(source_link)}">\n'
             f"        <h3>{escape(title)}</h3>\n"
             f"        <p>{escape(description)}</p>\n"
             "    </div>"
@@ -456,6 +458,11 @@ def main():
 
     # Sostituzione ID univoco
     html_content = re.sub(r'id="[^"]+"', f'id="{unique_id}"', html_content)
+
+    # Le news generate non hanno mai un link: con data-link vuoto il tap apre
+    # la schermata News dell'app. Un link (https o tradegpt:store) si mette
+    # solo nelle notifiche scritte a mano.
+    html_content = re.sub(r'\bdata-link="[^"]*"', 'data-link=""', html_content)
 
     # Salvataggio
     NOTIFICATION_PATH.parent.mkdir(parents=True, exist_ok=True)
