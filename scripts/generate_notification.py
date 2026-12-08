@@ -31,14 +31,18 @@ LANGUAGES = (
     "ja", "ko", "id", "hi", "ar", "pl",
 )
 LOCALIZATION_RULES = """
-Scrivi la stessa notizia in ognuna delle 17 lingue richieste, con stile giornalistico naturale.
-- Traduci sia il titolo sia la descrizione nella lingua assegnata. Non riciclare il testo di un'altra lingua e non traslitterare al posto di tradurre. Mantieni i nomi propri e i ticker quando necessario.
+Sei il redattore delle notifiche push di un'app di finanza. Ricevi il titolo di una notizia e la testata che l'ha pubblicata. Capisci il fatto e scrivi da zero, in ognuna delle 17 lingue richieste, una notifica originale: un titolo e una descrizione.
+
+Come scrivere:
+- Rielabora la notizia con parole tue, come un giornalista finanziario madrelingua di ogni lingua. Non copiare il titolo di partenza e non tradurlo parola per parola: ogni versione deve suonare scritta in quella lingua, con grammatica corretta e lessico finanziario locale.
+- Il titolo dice il fatto principale in modo chiaro e completo. La descrizione aggiunge il contesto della notizia senza ripetere il titolo.
+- Ogni parola va scritta nella lingua di quella versione: niente parole inglesi lasciate a metà (es. "in climb"), salvo nomi propri, ticker e termini che i giornali di quella lingua usano davvero in inglese.
+- Chiama aziende, indici e istituzioni come li chiamano i giornali di quella lingua (es. "Dow Jones", non "Dow").
+- Riporta solo il fatto: niente formule da diretta o da blog ("aggiornamenti in diretta", "live updates"), niente citazione della testata ("Fonte:", "secondo..."), niente emoji, URL o commenti.
+- Usa solo i fatti della notizia: non aggiungere cause, numeri, date o dettagli che non contiene. Mantieni direzione (sale/scende), numeri e riferimenti temporali. Scrivi i numeri in cifre.
 - Usa russo (ru) e ucraino (uk) distinti, cinese semplificato (zh-CN), giapponese (ja), coreano (ko), hindi in devanagari (hi) e arabo in scrittura araba (ar). Adatta il lessico al portoghese europeo (pt) e brasiliano (pt-BR).
-- Mantieni nomi, unità, direzione, data o riferimento temporale, condizioni e attribuzioni presenti nella fonte. Scrivi i numeri sempre in cifre (2, non "due"), senza aggiungere numeri che la fonte non contiene.
-- Usa solo i fatti della fonte. Non aggiungere cause, località o dettagli impliciti. Usa il lessico finanziario locale, senza calchi innaturali.
-- Scrivi come un giornalista finanziario madrelingua: frasi scorrevoli, niente ripetizioni della stessa parola o radice (es. "impulsa el impulso") e niente costruzioni goffe tradotte parola per parola.
-- Non citare la testata nei testi (niente "Fonte:", "Source:", "secondo ..."): il nome della testata ti serve solo come contesto.
-- Titolo in maiuscolo dove la lingua lo prevede, massimo 50 caratteri. Descrizione massimo 140 caratteri. Niente emoji, URL o commenti nei testi.
+
+Lunghezza (in caratteri, per ogni lingua): titolo al massimo 50, descrizione al massimo 140. Se una frase non ci sta, riformulala in modo più breve: non troncarla e non togliere parole lasciando una frase sgrammaticata. Titolo in maiuscolo dove la lingua lo prevede.
 
 Lingue richieste: italiano (it), inglese (en), spagnolo (es), francese (fr), tedesco (de), portoghese europeo (pt), portoghese brasiliano (pt-BR), olandese (nl), russo (ru), ucraino (uk), cinese semplificato (zh-CN), giapponese (ja), coreano (ko), indonesiano (id), hindi (hi), arabo (ar), polacco (pl).
 
@@ -54,10 +58,13 @@ WRITING_SYSTEMS = {
     "uk": ("CYRILLIC",),
     "zh-CN": ("CJK",),
 }
-# Limiti oltre i quali un testo è davvero inutilizzabile. Il prompt chiede
-# 50/140 caratteri: un titolo un po' più lungo si pubblica comunque.
-TITLE_MAX = 90
-DESCRIPTION_MAX = 240
+# Il prompt chiede 50/140 caratteri; si accetta fino al 15% in più (es. 57/50).
+# Oltre, il modello deve riformulare quella lingua: il testo non si taglia mai.
+TITLE_LIMIT = 50
+DESCRIPTION_LIMIT = 140
+TOLERANCE = 1.15
+# Tentativi per modello: le lingue venute male si chiedono di nuovo.
+ATTEMPTS = 3
 # Quante notizie dell'archivio provare se una traduzione non va.
 MAX_HEADLINES = 3
 
@@ -288,20 +295,9 @@ def check_writing_system(text, language, is_description):
         raise InvalidNotification(f"{field} nella scrittura sbagliata")
 
 
-def strip_publisher(text, publisher):
-    """Toglie un "Fonte: <testata>" finale, se il modello l'ha aggiunto comunque."""
-    if not publisher:
-        return text
-    position = text.casefold().rfind(publisher.casefold())
-    if position < 0 or len(text.rstrip(" .。)）")) > position + len(publisher):
-        return text
-    sentence_end = max(text.rfind(mark, 0, position) for mark in ".。!！?？")
-    stripped = text[:sentence_end + 1].strip() if sentence_end >= 0 else ""
-    return stripped or text
-
-
-def check_variant(language, item, source_numbers, publisher=""):
-    """Titolo e descrizione puliti, o InvalidNotification con il motivo."""
+def check_variant(language, item, source_numbers):
+    """Titolo e descrizione pronti, o InvalidNotification con il motivo da
+    rimandare al modello. Il testo non viene mai tagliato né ripulito qui."""
     if not isinstance(item, dict):
         raise InvalidNotification("blocco mancante")
     title = item.get("title")
@@ -309,11 +305,16 @@ def check_variant(language, item, source_numbers, publisher=""):
     if not isinstance(title, str) or not isinstance(description, str):
         raise InvalidNotification("titolo o descrizione mancante")
     title = " ".join(title.split()).upper()
-    description = strip_publisher(" ".join(description.split()), publisher)
+    description = " ".join(description.split())
     if not title or not description:
         raise InvalidNotification("titolo o descrizione vuoti")
-    if len(title) > TITLE_MAX or len(description) > DESCRIPTION_MAX:
-        raise InvalidNotification("testo troppo lungo")
+    too_long = []
+    if len(title) > TITLE_LIMIT * TOLERANCE:
+        too_long.append(f"il titolo ha {len(title)} caratteri (massimo {TITLE_LIMIT})")
+    if len(description) > DESCRIPTION_LIMIT * TOLERANCE:
+        too_long.append(f"la descrizione ha {len(description)} caratteri (massimo {DESCRIPTION_LIMIT})")
+    if too_long:
+        raise InvalidNotification(" e ".join(too_long) + ": riformula più breve, senza troncare")
     if "http" in f"{title} {description}".lower():
         raise InvalidNotification("contiene un URL")
     check_writing_system(title, language, is_description=False)
@@ -329,14 +330,14 @@ def check_variant(language, item, source_numbers, publisher=""):
     # Un numero scritto in lettere si accetta; un numero che la fonte non ha no.
     invented = (numeric_values(title) | numeric_values(description)) - source_numbers
     if invented:
-        raise InvalidNotification(f"numeri non presenti nella fonte: {', '.join(sorted(invented))}")
+        raise InvalidNotification(f"numeri non presenti nella notizia: {', '.join(sorted(invented))}")
     return title, description
 
 
 # ----------------------------------------------------------------- traduzione
 
 def localize(headline, publisher):
-    """Le 17 varianti, None se questa notizia non si riesce a tradurre, o
+    """Le 17 varianti, None se questa notizia non si riesce a scrivere, o
     ModelUnavailable se nessun modello risponde."""
     source_numbers = numeric_values(headline)
     user = json.dumps({"headline": headline, "publisher": publisher}, ensure_ascii=False)
@@ -348,8 +349,8 @@ def localize(headline, publisher):
         accepted = {}
         failures = {}
         correction = ""
-        for attempt in (1, 2):
-            log(f"{label} - tentativo {attempt}/2")
+        for attempt in range(1, ATTEMPTS + 1):
+            log(f"{label} - tentativo {attempt}/{ATTEMPTS}")
             try:
                 data = parse_json(run(system + correction, user))
             except ModelUnavailable as e:
@@ -365,17 +366,23 @@ def localize(headline, publisher):
             for language in LANGUAGES:
                 if language in accepted:
                     continue
+                item = data.get(language)
                 try:
-                    accepted[language] = check_variant(language, data.get(language), source_numbers, publisher)
+                    accepted[language] = check_variant(language, item, source_numbers)
                 except InvalidNotification as e:
-                    failures[language] = str(e)
+                    failures[language] = (str(e), item)
             if not failures:
                 return accepted
-            log(f"{label}: da rifare {', '.join(f'{k} ({v})' for k, v in failures.items())}")
+            log(f"{label}: da riscrivere {', '.join(f'{k} ({v[0]})' for k, v in failures.items())}")
+            # Il modello rivede il proprio testo: per ogni lingua il motivo e la
+            # versione scartata, da riformulare (non da accorciare tagliando).
             correction = (
-                "\n\nNel tentativo precedente queste lingue non erano valide: "
-                + "; ".join(f"{k}: {v}" for k, v in failures.items())
-                + ". Restituisci di nuovo il JSON completo con tutte le 17 lingue."
+                "\n\nNel tentativo precedente queste versioni non andavano bene e vanno riscritte:\n"
+                + "\n".join(
+                    f"- {k}: {reason}. Versione scartata: {json.dumps(item, ensure_ascii=False)}"
+                    for k, (reason, item) in failures.items()
+                )
+                + "\nRestituisci di nuovo il JSON completo con tutte le 17 lingue."
             )
         if "en" in accepted:
             # Una lingua venuta male non blocca la notifica: lì si usa l'inglese.
