@@ -30,15 +30,12 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Installa dipendenze
-        run: |
-          python -m pip install --upgrade pip
-          pip install --upgrade google-genai groq
-
-      - name: Genera la notifica con Gemini o Groq
+      # Nessuna dipendenza: lo script usa solo la libreria standard di Python.
+      - name: Genera la notifica con Gemma (Cloudflare), Gemini di riserva
         env:
+          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: python -u scripts/generate_notification.py
 
       - name: Committa e pusha le modifiche
