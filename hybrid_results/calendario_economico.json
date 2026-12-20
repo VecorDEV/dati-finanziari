@@ -607,15 +607,15 @@
     },
     {
         "Data":"2027-01-28",
-        "Ticker":"MA",
+        "Ticker":"STM.MI",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 5.1081"
+        "Dettaglio":"Est. EPS: None"
     },
     {
         "Data":"2027-01-28",
-        "Ticker":"INTC",
+        "Ticker":"MA",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 0.24892"
+        "Dettaglio":"Est. EPS: 5.1081"
     },
     {
         "Data":"2027-01-28",
@@ -625,27 +625,39 @@
     },
     {
         "Data":"2027-01-28",
-        "Ticker":"STM.MI",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: None"
-    },
-    {
-        "Data":"2027-01-28",
         "Ticker":"SAP.DE",
         "Evento":"Rapporto Sugli Utili",
         "Dettaglio":"Est. EPS: 1.97443"
     },
     {
-        "Data":"2027-01-29",
-        "Ticker":"CVX",
+        "Data":"2027-01-28",
+        "Ticker":"INTC",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 5.50158"
+        "Dettaglio":"Est. EPS: 0.24892"
+    },
+    {
+        "Data":"2027-01-29",
+        "Ticker":"AON",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 4.75884"
     },
     {
         "Data":"2027-01-29",
         "Ticker":"APD",
         "Evento":"Rapporto Sugli Utili",
         "Dettaglio":"Est. EPS: 3.4365"
+    },
+    {
+        "Data":"2027-01-29",
+        "Ticker":"AXP",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 4.28484"
+    },
+    {
+        "Data":"2027-01-29",
+        "Ticker":"SYK",
+        "Evento":"Pagamento Dividendo",
+        "Dettaglio":"Payout Day"
     },
     {
         "Data":"2027-01-29",
@@ -661,21 +673,15 @@
     },
     {
         "Data":"2027-01-29",
-        "Ticker":"AON",
+        "Ticker":"CVX",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 4.75884"
+        "Dettaglio":"Est. EPS: 5.50158"
     },
     {
         "Data":"2027-01-29",
-        "Ticker":"SYK",
-        "Evento":"Pagamento Dividendo",
-        "Dettaglio":"Payout Day"
-    },
-    {
-        "Data":"2027-01-29",
-        "Ticker":"AXP",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 4.28484"
+        "Ticker":"SCHL",
+        "Evento":"Stacco Dividendo",
+        "Dettaglio":"Ex-Dividend Date"
     },
     {
         "Data":"2027-01-31",
@@ -685,9 +691,9 @@
     },
     {
         "Data":"2027-02-01",
-        "Ticker":"PLTR",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 0.52291"
+        "Ticker":"BMY",
+        "Evento":"Pagamento Dividendo",
+        "Dettaglio":"Payout Day"
     },
     {
         "Data":"2027-02-01",
@@ -697,33 +703,27 @@
     },
     {
         "Data":"2027-02-01",
-        "Ticker":"BMY",
-        "Evento":"Pagamento Dividendo",
-        "Dettaglio":"Payout Day"
-    },
-    {
-        "Data":"2027-02-02",
-        "Ticker":"PYPL",
+        "Ticker":"PLTR",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 1.43458"
-    },
-    {
-        "Data":"2027-02-02",
-        "Ticker":"BMY",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 1.49487"
-    },
-    {
-        "Data":"2027-02-02",
-        "Ticker":"CAT",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 6.47518"
+        "Dettaglio":"Est. EPS: 0.52291"
     },
     {
         "Data":"2027-02-02",
         "Ticker":"PFE",
         "Evento":"Rapporto Sugli Utili",
         "Dettaglio":"Est. EPS: 0.66677"
+    },
+    {
+        "Data":"2027-02-02",
+        "Ticker":"MRK",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 1.74541"
+    },
+    {
+        "Data":"2027-02-02",
+        "Ticker":"PYPL",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 1.43458"
     },
     {
         "Data":"2027-02-02",
@@ -739,21 +739,27 @@
     },
     {
         "Data":"2027-02-02",
-        "Ticker":"AMGN",
+        "Ticker":"BMY",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 5.60859"
-    },
-    {
-        "Data":"2027-02-02",
-        "Ticker":"MRK",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 1.74541"
+        "Dettaglio":"Est. EPS: 1.49487"
     },
     {
         "Data":"2027-02-02",
         "Ticker":"BNP.PA",
         "Evento":"Rapporto Sugli Utili",
         "Dettaglio":"Est. EPS: 2.53962"
+    },
+    {
+        "Data":"2027-02-02",
+        "Ticker":"AMGN",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 5.60859"
+    },
+    {
+        "Data":"2027-02-02",
+        "Ticker":"CAT",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 6.47518"
     },
     {
         "Data":"2027-02-02",
@@ -775,15 +781,9 @@
     },
     {
         "Data":"2027-02-03",
-        "Ticker":"TROW",
+        "Ticker":"GOOGL",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 2.29378"
-    },
-    {
-        "Data":"2027-02-03",
-        "Ticker":"ARM",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 0.56353"
+        "Dettaglio":"Est. EPS: 3.24875"
     },
     {
         "Data":"2027-02-03",
@@ -793,15 +793,33 @@
     },
     {
         "Data":"2027-02-03",
-        "Ticker":"UBER",
+        "Ticker":"ARM",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 0.96612"
+        "Dettaglio":"Est. EPS: 0.56353"
+    },
+    {
+        "Data":"2027-02-03",
+        "Ticker":"SAN.MC",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 0.25"
+    },
+    {
+        "Data":"2027-02-03",
+        "Ticker":"ITUB",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 0.22132"
     },
     {
         "Data":"2027-02-03",
         "Ticker":"LOW",
         "Evento":"Pagamento Dividendo",
         "Dettaglio":"Payout Day"
+    },
+    {
+        "Data":"2027-02-03",
+        "Ticker":"UBER",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 0.96612"
     },
     {
         "Data":"2027-02-03",
@@ -817,33 +835,15 @@
     },
     {
         "Data":"2027-02-03",
-        "Ticker":"ITUB",
+        "Ticker":"TROW",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 0.22132"
-    },
-    {
-        "Data":"2027-02-03",
-        "Ticker":"SAN.MC",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 0.25"
-    },
-    {
-        "Data":"2027-02-03",
-        "Ticker":"GOOGL",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 3.24875"
+        "Dettaglio":"Est. EPS: 2.29378"
     },
     {
         "Data":"2027-02-04",
-        "Ticker":"AMZN",
+        "Ticker":"TM",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 2.49111"
-    },
-    {
-        "Data":"2027-02-04",
-        "Ticker":"SHEL.L",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 1.7844"
+        "Dettaglio":"Est. EPS: None"
     },
     {
         "Data":"2027-02-04",
@@ -853,9 +853,9 @@
     },
     {
         "Data":"2027-02-04",
-        "Ticker":"SONY",
+        "Ticker":"AMZN",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: None"
+        "Dettaglio":"Est. EPS: 2.49111"
     },
     {
         "Data":"2027-02-04",
@@ -865,15 +865,15 @@
     },
     {
         "Data":"2027-02-04",
-        "Ticker":"TM",
+        "Ticker":"SONY",
         "Evento":"Rapporto Sugli Utili",
         "Dettaglio":"Est. EPS: None"
     },
     {
-        "Data":"2027-02-08",
-        "Ticker":"DE",
-        "Evento":"Pagamento Dividendo",
-        "Dettaglio":"Payout Day"
+        "Data":"2027-02-04",
+        "Ticker":"SHEL.L",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 1.7844"
     },
     {
         "Data":"2027-02-08",
@@ -882,28 +882,10 @@
         "Dettaglio":"Payout Day"
     },
     {
-        "Data":"2027-02-09",
-        "Ticker":"NET",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 0.48743"
-    },
-    {
-        "Data":"2027-02-09",
-        "Ticker":"KO",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 0.60692"
-    },
-    {
-        "Data":"2027-02-09",
-        "Ticker":"DIB.AE",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 0.20456"
-    },
-    {
-        "Data":"2027-02-09",
-        "Ticker":"AZN.L",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 2.24523"
+        "Data":"2027-02-08",
+        "Ticker":"DE",
+        "Evento":"Pagamento Dividendo",
+        "Dettaglio":"Payout Day"
     },
     {
         "Data":"2027-02-09",
@@ -913,9 +895,9 @@
     },
     {
         "Data":"2027-02-09",
-        "Ticker":"MA",
-        "Evento":"Pagamento Dividendo",
-        "Dettaglio":"Payout Day"
+        "Ticker":"KO",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 0.60692"
     },
     {
         "Data":"2027-02-09",
@@ -925,9 +907,9 @@
     },
     {
         "Data":"2027-02-09",
-        "Ticker":"RACE.MI",
+        "Ticker":"NET",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 2.51333"
+        "Dettaglio":"Est. EPS: 0.48743"
     },
     {
         "Data":"2027-02-09",
@@ -937,9 +919,27 @@
     },
     {
         "Data":"2027-02-09",
-        "Ticker":"AMX",
+        "Ticker":"AZN.L",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 0.42681"
+        "Dettaglio":"Est. EPS: 2.24523"
+    },
+    {
+        "Data":"2027-02-09",
+        "Ticker":"RACE.MI",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 2.51333"
+    },
+    {
+        "Data":"2027-02-09",
+        "Ticker":"CVS",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 1.03499"
+    },
+    {
+        "Data":"2027-02-09",
+        "Ticker":"MA",
+        "Evento":"Pagamento Dividendo",
+        "Dettaglio":"Payout Day"
     },
     {
         "Data":"2027-02-09",
@@ -955,33 +955,15 @@
     },
     {
         "Data":"2027-02-09",
-        "Ticker":"CVS",
+        "Ticker":"AMX",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 1.03499"
+        "Dettaglio":"Est. EPS: 0.42681"
     },
     {
-        "Data":"2027-02-10",
-        "Ticker":"PEP",
+        "Data":"2027-02-09",
+        "Ticker":"DIB.AE",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 2.2383"
-    },
-    {
-        "Data":"2027-02-10",
-        "Ticker":"TTE.PA",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 4.02833"
-    },
-    {
-        "Data":"2027-02-10",
-        "Ticker":"AXP",
-        "Evento":"Pagamento Dividendo",
-        "Dettaglio":"Payout Day"
-    },
-    {
-        "Data":"2027-02-10",
-        "Ticker":"SHOP",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 0.61774"
+        "Dettaglio":"Est. EPS: 0.20456"
     },
     {
         "Data":"2027-02-10",
@@ -991,21 +973,33 @@
     },
     {
         "Data":"2027-02-10",
+        "Ticker":"PEP",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 2.2383"
+    },
+    {
+        "Data":"2027-02-10",
+        "Ticker":"SHOP",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 0.61774"
+    },
+    {
+        "Data":"2027-02-10",
         "Ticker":"LYFT",
         "Evento":"Rapporto Sugli Utili",
         "Dettaglio":"Est. EPS: 0.45875"
     },
     {
-        "Data":"2027-02-11",
-        "Ticker":"OR.PA",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: None"
+        "Data":"2027-02-10",
+        "Ticker":"AXP",
+        "Evento":"Pagamento Dividendo",
+        "Dettaglio":"Payout Day"
     },
     {
-        "Data":"2027-02-11",
-        "Ticker":"RIVN",
+        "Data":"2027-02-10",
+        "Ticker":"TTE.PA",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: -0.53035"
+        "Dettaglio":"Est. EPS: 4.02833"
     },
     {
         "Data":"2027-02-11",
@@ -1015,9 +1009,9 @@
     },
     {
         "Data":"2027-02-11",
-        "Ticker":"MCD",
+        "Ticker":"PSA",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 3.17991"
+        "Dettaglio":"Est. EPS: 2.08448"
     },
     {
         "Data":"2027-02-11",
@@ -1033,9 +1027,21 @@
     },
     {
         "Data":"2027-02-11",
-        "Ticker":"PSA",
+        "Ticker":"DDOG",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 2.08448"
+        "Dettaglio":"Est. EPS: 0.69624"
+    },
+    {
+        "Data":"2027-02-11",
+        "Ticker":"OR.PA",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: None"
+    },
+    {
+        "Data":"2027-02-11",
+        "Ticker":"ZTS",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 1.19401"
     },
     {
         "Data":"2027-02-11",
@@ -1045,9 +1051,9 @@
     },
     {
         "Data":"2027-02-11",
-        "Ticker":"SIE.DE",
+        "Ticker":"RIVN",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 2.32616"
+        "Dettaglio":"Est. EPS: -0.53035"
     },
     {
         "Data":"2027-02-11",
@@ -1063,9 +1069,9 @@
     },
     {
         "Data":"2027-02-11",
-        "Ticker":"ZTS",
+        "Ticker":"SIE.DE",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 1.19401"
+        "Dettaglio":"Est. EPS: 2.32616"
     },
     {
         "Data":"2027-02-11",
@@ -1075,19 +1081,13 @@
     },
     {
         "Data":"2027-02-11",
-        "Ticker":"DDOG",
+        "Ticker":"MCD",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 0.69624"
+        "Dettaglio":"Est. EPS: 3.17991"
     },
     {
         "Data":"2027-02-12",
         "Ticker":"LLY",
-        "Evento":"Stacco Dividendo",
-        "Dettaglio":"Ex-Dividend Date"
-    },
-    {
-        "Data":"2027-02-12",
-        "Ticker":"AMGN",
         "Evento":"Stacco Dividendo",
         "Dettaglio":"Ex-Dividend Date"
     },
@@ -1098,10 +1098,10 @@
         "Dettaglio":"Ex-Dividend Date"
     },
     {
-        "Data":"2027-02-16",
-        "Ticker":"CL",
-        "Evento":"Pagamento Dividendo",
-        "Dettaglio":"Payout Day"
+        "Data":"2027-02-12",
+        "Ticker":"AMGN",
+        "Evento":"Stacco Dividendo",
+        "Dettaglio":"Ex-Dividend Date"
     },
     {
         "Data":"2027-02-16",
@@ -1110,10 +1110,16 @@
         "Dettaglio":"Payout Day"
     },
     {
+        "Data":"2027-02-16",
+        "Ticker":"CL",
+        "Evento":"Pagamento Dividendo",
+        "Dettaglio":"Payout Day"
+    },
+    {
         "Data":"2027-02-17",
-        "Ticker":"ADI",
+        "Ticker":"BABA",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 3.82408"
+        "Dettaglio":"Est. EPS: 15.01108"
     },
     {
         "Data":"2027-02-17",
@@ -1123,9 +1129,15 @@
     },
     {
         "Data":"2027-02-17",
-        "Ticker":"BABA",
+        "Ticker":"ADI",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 15.01108"
+        "Dettaglio":"Est. EPS: 3.82408"
+    },
+    {
+        "Data":"2027-02-18",
+        "Ticker":"MBG.DE",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 0.765"
     },
     {
         "Data":"2027-02-18",
@@ -1141,21 +1153,9 @@
     },
     {
         "Data":"2027-02-18",
-        "Ticker":"MBG.DE",
+        "Ticker":"WMT",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 0.765"
-    },
-    {
-        "Data":"2027-02-18",
-        "Ticker":"ROKU",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: None"
-    },
-    {
-        "Data":"2027-02-18",
-        "Ticker":"AIR.PA",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 2.94139"
+        "Dettaglio":"Est. EPS: 0.77631"
     },
     {
         "Data":"2027-02-18",
@@ -1165,9 +1165,15 @@
     },
     {
         "Data":"2027-02-18",
-        "Ticker":"WMT",
+        "Ticker":"AIR.PA",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 0.77631"
+        "Dettaglio":"Est. EPS: 2.94139"
+    },
+    {
+        "Data":"2027-02-18",
+        "Ticker":"ROKU",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: None"
     },
     {
         "Data":"2027-02-19",
@@ -1183,18 +1189,6 @@
     },
     {
         "Data":"2027-02-23",
-        "Ticker":"HD",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 2.76619"
-    },
-    {
-        "Data":"2027-02-23",
-        "Ticker":"FIS",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 1.41383"
-    },
-    {
-        "Data":"2027-02-23",
         "Ticker":"LCID",
         "Evento":"Rapporto Sugli Utili",
         "Dettaglio":"Est. EPS: -1.955"
@@ -1206,10 +1200,16 @@
         "Dettaglio":"Est. EPS: 0.32269"
     },
     {
-        "Data":"2027-02-24",
-        "Ticker":"RY",
-        "Evento":"Pagamento Dividendo",
-        "Dettaglio":"Payout Day"
+        "Data":"2027-02-23",
+        "Ticker":"FIS",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 1.41383"
+    },
+    {
+        "Data":"2027-02-23",
+        "Ticker":"HD",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 2.76619"
     },
     {
         "Data":"2027-02-24",
@@ -1219,15 +1219,33 @@
     },
     {
         "Data":"2027-02-24",
+        "Ticker":"CRM",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 3.42843"
+    },
+    {
+        "Data":"2027-02-24",
+        "Ticker":"NU",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 0.235"
+    },
+    {
+        "Data":"2027-02-24",
         "Ticker":"TEF.MC",
         "Evento":"Rapporto Sugli Utili",
         "Dettaglio":"Est. EPS: None"
     },
     {
         "Data":"2027-02-24",
-        "Ticker":"SNOW",
+        "Ticker":"NVDA",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 0.63096"
+        "Dettaglio":"Est. EPS: 2.86706"
+    },
+    {
+        "Data":"2027-02-24",
+        "Ticker":"NRG",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 1.61"
     },
     {
         "Data":"2027-02-24",
@@ -1243,33 +1261,21 @@
     },
     {
         "Data":"2027-02-24",
-        "Ticker":"CRM",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 3.42843"
-    },
-    {
-        "Data":"2027-02-24",
-        "Ticker":"NRG",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 1.61"
-    },
-    {
-        "Data":"2027-02-24",
         "Ticker":"LOW",
         "Evento":"Rapporto Sugli Utili",
         "Dettaglio":"Est. EPS: 1.72916"
     },
     {
         "Data":"2027-02-24",
-        "Ticker":"NU",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 0.235"
+        "Ticker":"RY",
+        "Evento":"Pagamento Dividendo",
+        "Dettaglio":"Payout Day"
     },
     {
         "Data":"2027-02-24",
-        "Ticker":"NVDA",
+        "Ticker":"SNOW",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 2.86706"
+        "Dettaglio":"Est. EPS: 0.63096"
     },
     {
         "Data":"2027-02-24",
@@ -1279,15 +1285,9 @@
     },
     {
         "Data":"2027-02-25",
-        "Ticker":"INTU",
+        "Ticker":"BIDU",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 3.19846"
-    },
-    {
-        "Data":"2027-02-25",
-        "Ticker":"TMUS",
-        "Evento":"Stacco Dividendo",
-        "Dettaglio":"Ex-Dividend Date"
+        "Dettaglio":"Est. EPS: 5.32649"
     },
     {
         "Data":"2027-02-25",
@@ -1297,33 +1297,9 @@
     },
     {
         "Data":"2027-02-25",
-        "Ticker":"SO",
+        "Ticker":"LNTH",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 0.34448"
-    },
-    {
-        "Data":"2027-02-25",
-        "Ticker":"AEP",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 1.30506"
-    },
-    {
-        "Data":"2027-02-25",
-        "Ticker":"BIDU",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 5.32649"
-    },
-    {
-        "Data":"2027-02-25",
-        "Ticker":"RY",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 4.33936"
-    },
-    {
-        "Data":"2027-02-25",
-        "Ticker":"DUOL",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 1.6948"
+        "Dettaglio":"Est. EPS: 1.465"
     },
     {
         "Data":"2027-02-25",
@@ -1333,9 +1309,21 @@
     },
     {
         "Data":"2027-02-25",
-        "Ticker":"LNTH",
+        "Ticker":"INTU",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 1.465"
+        "Dettaglio":"Est. EPS: 3.19846"
+    },
+    {
+        "Data":"2027-02-25",
+        "Ticker":"DUOL",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 1.6948"
+    },
+    {
+        "Data":"2027-02-25",
+        "Ticker":"TMUS",
+        "Evento":"Stacco Dividendo",
+        "Dettaglio":"Ex-Dividend Date"
     },
     {
         "Data":"2027-02-25",
@@ -1348,6 +1336,24 @@
         "Ticker":"MELI",
         "Evento":"Rapporto Sugli Utili",
         "Dettaglio":"Est. EPS: 10.0266"
+    },
+    {
+        "Data":"2027-02-25",
+        "Ticker":"AEP",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 1.30506"
+    },
+    {
+        "Data":"2027-02-25",
+        "Ticker":"SO",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 0.34448"
+    },
+    {
+        "Data":"2027-02-25",
+        "Ticker":"RY",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 4.33936"
     },
     {
         "Data":"2027-02-26",
@@ -1369,27 +1375,15 @@
     },
     {
         "Data":"2027-03-03",
-        "Ticker":"AVGO",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 3.82818"
-    },
-    {
-        "Data":"2027-03-03",
         "Ticker":"TGT",
         "Evento":"Rapporto Sugli Utili",
         "Dettaglio":"Est. EPS: 2.68181"
     },
     {
-        "Data":"2027-03-04",
-        "Ticker":"TJX",
-        "Evento":"Pagamento Dividendo",
-        "Dettaglio":"Payout Day"
-    },
-    {
-        "Data":"2027-03-04",
-        "Ticker":"COST",
+        "Data":"2027-03-03",
+        "Ticker":"AVGO",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 4.93238"
+        "Dettaglio":"Est. EPS: 3.82818"
     },
     {
         "Data":"2027-03-04",
@@ -1399,25 +1393,37 @@
     },
     {
         "Data":"2027-03-04",
+        "Ticker":"LDO.MI",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 1.06928"
+    },
+    {
+        "Data":"2027-03-04",
         "Ticker":"JD",
         "Evento":"Rapporto Sugli Utili",
         "Dettaglio":"Est. EPS: 3.0205"
     },
     {
         "Data":"2027-03-04",
-        "Ticker":"LDO.MI",
+        "Ticker":"COST",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 1.06928"
+        "Dettaglio":"Est. EPS: 4.93238"
     },
     {
-        "Data":"2027-03-05",
-        "Ticker":"AMGN",
+        "Data":"2027-03-04",
+        "Ticker":"TJX",
         "Evento":"Pagamento Dividendo",
         "Dettaglio":"Payout Day"
     },
     {
         "Data":"2027-03-05",
         "Ticker":"PFE",
+        "Evento":"Pagamento Dividendo",
+        "Dettaglio":"Payout Day"
+    },
+    {
+        "Data":"2027-03-05",
+        "Ticker":"AMGN",
         "Evento":"Pagamento Dividendo",
         "Dettaglio":"Payout Day"
     },
@@ -1429,15 +1435,15 @@
     },
     {
         "Data":"2027-03-09",
-        "Ticker":"NIO",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: -0.05801"
-    },
-    {
-        "Data":"2027-03-09",
         "Ticker":"VOW3.DE",
         "Evento":"Rapporto Sugli Utili",
         "Dettaglio":"Est. EPS: 10.56221"
+    },
+    {
+        "Data":"2027-03-09",
+        "Ticker":"NIO",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: -0.05801"
     },
     {
         "Data":"2027-03-10",
@@ -1459,15 +1465,15 @@
     },
     {
         "Data":"2027-03-11",
-        "Ticker":"ORCL",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 2.06944"
-    },
-    {
-        "Data":"2027-03-11",
         "Ticker":"TMUS",
         "Evento":"Pagamento Dividendo",
         "Dettaglio":"Payout Day"
+    },
+    {
+        "Data":"2027-03-11",
+        "Ticker":"ADBE",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 7.32007"
     },
     {
         "Data":"2027-03-11",
@@ -1483,9 +1489,9 @@
     },
     {
         "Data":"2027-03-11",
-        "Ticker":"ADBE",
+        "Ticker":"ORCL",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 7.32007"
+        "Dettaglio":"Est. EPS: 2.06944"
     },
     {
         "Data":"2027-03-15",
@@ -1501,6 +1507,12 @@
     },
     {
         "Data":"2027-03-18",
+        "Ticker":"SCHL",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: -1.2"
+    },
+    {
+        "Data":"2027-03-18",
         "Ticker":"ACN",
         "Evento":"Rapporto Sugli Utili",
         "Dettaglio":"Est. EPS: 2.9219"
@@ -1510,12 +1522,6 @@
         "Ticker":"ENEL.MI",
         "Evento":"Rapporto Sugli Utili",
         "Dettaglio":"Est. EPS: 0.1485"
-    },
-    {
-        "Data":"2027-03-18",
-        "Ticker":"SCHL",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: -1.2"
     },
     {
         "Data":"2027-03-22",
