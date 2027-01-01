@@ -19,21 +19,21 @@
     },
     {
         "Data":"2026-12-31",
-        "Ticker":"BIDU",
+        "Ticker":"TTE.PA",
         "Evento":"Stacco Dividendo",
-        "Dettaglio":"Ex-Dividend Date"
+        "Dettaglio":"Payout: $0.9"
+    },
+    {
+        "Data":"2026-12-31",
+        "Ticker":"USB",
+        "Evento":"Stacco Dividendo",
+        "Dettaglio":"Payout: $0.54"
     },
     {
         "Data":"2026-12-31",
         "Ticker":"ICE",
         "Evento":"Pagamento Dividendo",
         "Dettaglio":"Payout Day"
-    },
-    {
-        "Data":"2026-12-31",
-        "Ticker":"USB",
-        "Evento":"Stacco Dividendo",
-        "Dettaglio":"Ex-Dividend Date"
     },
     {
         "Data":"2026-12-31",
@@ -49,9 +49,9 @@
     },
     {
         "Data":"2026-12-31",
-        "Ticker":"TTE.PA",
+        "Ticker":"BIDU",
         "Evento":"Stacco Dividendo",
-        "Dettaglio":"Payout: $0.9"
+        "Dettaglio":"Payout: $0.44"
     },
     {
         "Data":"2026-12-31",
@@ -235,6 +235,12 @@
     },
     {
         "Data":"2027-01-15",
+        "Ticker":"USB",
+        "Evento":"Pagamento Dividendo",
+        "Dettaglio":"Payout Day"
+    },
+    {
+        "Data":"2027-01-15",
         "Ticker":"ITW",
         "Evento":"Pagamento Dividendo",
         "Dettaglio":"Payout Day"
@@ -244,12 +250,6 @@
         "Ticker":"ABT",
         "Evento":"Stacco Dividendo",
         "Dettaglio":"Ex-Dividend Date"
-    },
-    {
-        "Data":"2027-01-15",
-        "Ticker":"USB",
-        "Evento":"Pagamento Dividendo",
-        "Dettaglio":"Payout Day"
     },
     {
         "Data":"2027-01-15",
@@ -967,6 +967,12 @@
     },
     {
         "Data":"2027-02-11",
+        "Ticker":"VALE",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 0.44333"
+    },
+    {
+        "Data":"2027-02-11",
         "Ticker":"COIN",
         "Evento":"Rapporto Sugli Utili",
         "Dettaglio":"Est. EPS: -0.08323"
@@ -991,12 +997,6 @@
     },
     {
         "Data":"2027-02-11",
-        "Ticker":"VALE",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 0.44333"
-    },
-    {
-        "Data":"2027-02-11",
         "Ticker":"PSA",
         "Evento":"Rapporto Sugli Utili",
         "Dettaglio":"Est. EPS: 2.08448"
@@ -1016,6 +1016,12 @@
     {
         "Data":"2027-02-12",
         "Ticker":"AMGN",
+        "Evento":"Stacco Dividendo",
+        "Dettaglio":"Ex-Dividend Date"
+    },
+    {
+        "Data":"2027-02-12",
+        "Ticker":"SBUX",
         "Evento":"Stacco Dividendo",
         "Dettaglio":"Ex-Dividend Date"
     },
@@ -1057,6 +1063,18 @@
     },
     {
         "Data":"2027-02-18",
+        "Ticker":"MSFT",
+        "Evento":"Stacco Dividendo",
+        "Dettaglio":"Ex-Dividend Date"
+    },
+    {
+        "Data":"2027-02-18",
+        "Ticker":"MBG.DE",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 0.765"
+    },
+    {
+        "Data":"2027-02-18",
         "Ticker":"ROKU",
         "Evento":"Rapporto Sugli Utili",
         "Dettaglio":"Est. EPS: None"
@@ -1075,39 +1093,27 @@
     },
     {
         "Data":"2027-02-18",
-        "Ticker":"WMT",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 0.77631"
-    },
-    {
-        "Data":"2027-02-18",
-        "Ticker":"MBG.DE",
-        "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 0.765"
-    },
-    {
-        "Data":"2027-02-18",
-        "Ticker":"MSFT",
-        "Evento":"Stacco Dividendo",
-        "Dettaglio":"Ex-Dividend Date"
-    },
-    {
-        "Data":"2027-02-18",
         "Ticker":"RIO.L",
         "Evento":"Rapporto Sugli Utili",
         "Dettaglio":"Est. EPS: None"
     },
     {
-        "Data":"2027-02-19",
-        "Ticker":"ENI.MI",
+        "Data":"2027-02-18",
+        "Ticker":"WMT",
         "Evento":"Rapporto Sugli Utili",
-        "Dettaglio":"Est. EPS: 0.86178"
+        "Dettaglio":"Est. EPS: 0.77631"
     },
     {
         "Data":"2027-02-19",
         "Ticker":"CAT",
         "Evento":"Pagamento Dividendo",
         "Dettaglio":"Payout Day"
+    },
+    {
+        "Data":"2027-02-19",
+        "Ticker":"ENI.MI",
+        "Evento":"Rapporto Sugli Utili",
+        "Dettaglio":"Est. EPS: 0.86178"
     },
     {
         "Data":"2027-02-22",
